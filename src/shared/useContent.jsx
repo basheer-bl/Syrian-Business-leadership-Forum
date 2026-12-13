@@ -112,7 +112,7 @@ function adapt(table, row) {
   }
 }
 
-export function useContent(table) {
+export function useContent(table, featuredOnly = false) {
   const [state, setState] = useState({ items: [], loading: true, error: false })
   useEffect(() => {
     let active = true
@@ -120,11 +120,14 @@ export function useContent(table) {
       setState({ items: [], loading: false, error: true })
       return
     }
-    supabase
+    let query = supabase
       .from(table)
       .select('*')
       .eq('status', 'published')
-      .order('created_at', { ascending: false })
+    query = featuredOnly
+      ? query.not('home_slot', 'is', null).order('home_slot')
+      : query.order('created_at', { ascending: false })
+    query
       .then(({ data, error }) => {
         if (active)
           setState({
@@ -139,7 +142,7 @@ export function useContent(table) {
     return () => {
       active = false
     }
-  }, [table])
+  }, [table, featuredOnly])
   return state
 }
 
