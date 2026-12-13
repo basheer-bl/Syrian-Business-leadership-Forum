@@ -1,0 +1,3 @@
+# Keep original design assets available locally. The public build uses /media/v1.
+assets/blf-*.png
+assets/Cairo*

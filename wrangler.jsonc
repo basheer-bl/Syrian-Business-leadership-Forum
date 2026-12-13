@@ -1,0 +1,26 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "blf-forum",
+  "main": "./worker/index.js",
+  "compatibility_date": "2026-12-09",
+  "routes": [
+    { "pattern": "blf-sy.org/*", "zone_name": "blf-sy.org" },
+    { "pattern": "www.blf-sy.org/*", "zone_name": "blf-sy.org" }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api", "/api/*"]
+  },
+  "ai": { "binding": "AI" },
+  "vars": { "ASSISTANT_AI_ENABLED": "false" },
+  "ratelimits": [
+    { "name": "ASSISTANT_LIMIT", "namespace_id": "827540", "simple": { "limit": 6, "period": 60 } }
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1,
+    "traces": { "enabled": true, "head_sampling_rate": 0.05 }
+  }
+}

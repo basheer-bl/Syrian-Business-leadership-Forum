@@ -1,0 +1,170 @@
+.investor-auth-page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - 82px);
+  overflow: hidden;
+  padding: clamp(32px, 6vw, 78px) clamp(16px, 5vw, 48px);
+  background: radial-gradient(
+    ellipse at 50% 12%,
+    var(--green),
+    var(--green3) 76%
+  );
+}
+.investor-auth-page::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: url('/assets/mofa-star-carousel.svg') no-repeat right center /
+    auto 100%;
+  mask-image: linear-gradient(to left, #000, transparent 90%);
+  opacity: 0.2;
+}
+.investor-auth-card {
+  width: min(100%, 460px);
+  min-width: 0;
+  padding: clamp(22px, 6vw, 42px);
+  border: 1px solid var(--line);
+  border-block-start: 2px solid var(--gold);
+  background: var(--white);
+  color: var(--green);
+  box-shadow: 0 22px 56px #091c1450;
+}
+.investor-auth-head {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.investor-auth-logo {
+  width: clamp(54px, 12vw, 68px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.investor-auth-head p {
+  margin: 0;
+}
+.investor-auth-head .eyebrow {
+  color: #756435;
+  font-size: 11px;
+}
+.investor-auth-head h1 {
+  margin: 0;
+  font-size: clamp(30px, 6vw, 44px);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+[dir='rtl'] .investor-auth-head h1 {
+  font-weight: 800;
+  line-height: 1.38;
+}
+.investor-auth-intro {
+  color: #526156;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.investor-auth-form {
+  display: grid;
+  gap: 16px;
+  margin-block-start: 28px;
+}
+.investor-auth-form label {
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.investor-auth-form label small {
+  color: #59665d;
+  font-size: 12px;
+  font-weight: 400;
+}
+.investor-auth-form input {
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding: 10px 13px;
+  border: 1px solid #cbd4cc;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 400;
+}
+.investor-auth-form input:focus {
+  background: var(--white);
+}
+.investor-auth-card :is(input, button, a):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.investor-auth-form .btn {
+  min-height: 50px;
+  font-size: 14px;
+}
+.investor-auth-form .btn:disabled {
+  opacity: 0.64;
+  cursor: default;
+}
+.investor-auth-card a:not(.btn) {
+  color: var(--green);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+.investor-auth-card a:not(.btn):hover {
+  color: #756435;
+}
+.investor-auth-forgot,
+.investor-auth-recovery {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  justify-self: end;
+  font-size: 13px;
+}
+.investor-auth-forgot {
+  margin-block: -12px -5px;
+}
+.investor-auth-recovery {
+  justify-self: start;
+  margin-block-start: -8px;
+}
+.investor-auth-feedback,
+.investor-auth-status {
+  margin: 0;
+  padding: 10px 12px;
+  border-inline-start: 2px solid #548065;
+  background: #eef4ed;
+  color: var(--green);
+  font-size: 13px;
+}
+.investor-auth-feedback.error {
+  background: #fbefeb;
+  border-color: #a74339;
+  color: #752e28;
+}
+.investor-auth-status {
+  margin-block-start: 21px;
+}
+.investor-auth-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 8px;
+  margin: 22px 0 0;
+  padding-block-start: 11px;
+  border-top: 1px solid var(--line);
+  color: #526156;
+  font-size: 13px;
+  text-align: center;
+}
+.investor-auth-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+}

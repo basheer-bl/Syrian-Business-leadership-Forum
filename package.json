@@ -1,0 +1,28 @@
+{
+  "name": "blf-business-leadership-forum",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test",
+    "preview": "vite preview",
+    "dev:cloudflare": "npm run build && wrangler dev",
+    "deploy:check": "npm run build && wrangler deploy --dry-run",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "framer-motion": "^12.0.0",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "7.18.7"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "wrangler": "4.172.1"
+  }
+}
