@@ -1,5 +1,6 @@
 import { contact, knowledge } from './knowledge-base.js'
 import { json, readJson } from './http.js'
+import { publishedTitles } from './catalogue.js'
 
 const MODEL = '@cf/google/gemma-4-26b-a4b-it'
 const MAX_BODY_BYTES = 8192
@@ -198,7 +199,12 @@ export async function handleAssistant(request, env) {
         ? body.previousTopic
         : null
     const topic = await classify(env, question, normalized, previousTopic)
-    return json(replyFor(topic, ar, body.afterClarification === true))
+    const reply = replyFor(topic, ar, body.afterClarification === true)
+    if (reply.kind === 'answer') {
+      const current = await publishedTitles(env, topic, ar)
+      if (current) reply.text += current
+    }
+    return json(reply)
   } catch {
     // Keep chat contents out of application logs.
     console.warn('BLF assistant service unavailable')

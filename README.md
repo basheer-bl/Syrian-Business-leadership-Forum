@@ -55,6 +55,8 @@ The workspace examples use the public project catalogue. Add ownership policies 
 
 The public answer catalogue is [worker/knowledge-base.js](worker/knowledge-base.js). Edit the Arabic and English answer together, and keep public links and the contact details current. Use the existing topic descriptions and search terms as a pattern for new entries. Keep private board materials, investor documents and personal details out of the catalogue.
 
+The Worker can also show up to three recent published opportunity, program, event, or news titles from Supabase. `PUBLIC_CATALOGUE_URL` and `PUBLIC_CATALOGUE_KEY` are public project settings, not service credentials; database row-level security remains the authorization boundary. Update them when migrating projects, and never replace the publishable key with a secret key. A failed catalogue lookup leaves the curated answer available.
+
 Vite's development server can answer common questions from the catalogue without a Cloudflare login. The `/api/assistant` endpoint on a deployed Worker can use the Workers AI binding to match questions to that catalogue. The browser receives curated text and contact actions. No API key is needed in the frontend.
 
 Use Node.js 22 or later for the Cloudflare tooling. Sign in to the intended Cloudflare account with `npx wrangler login`, then confirm the account with `npx wrangler whoami`. From the project directory:

@@ -14,7 +14,11 @@
     "run_worker_first": ["/api", "/api/*"]
   },
   "ai": { "binding": "AI" },
-  "vars": { "ASSISTANT_AI_ENABLED": "true" },
+  "vars": {
+    "ASSISTANT_AI_ENABLED": "true",
+    "PUBLIC_CATALOGUE_URL": "https://rsvaioohkgsqbbpryony.supabase.co",
+    "PUBLIC_CATALOGUE_KEY": "sb_publishable_3ys0ppBGux6ovMhGWGtTVg_3Lu3JGfu"
+  },
   "ratelimits": [
     { "name": "ASSISTANT_LIMIT", "namespace_id": "827540", "simple": { "limit": 6, "period": 60 } }
   ],

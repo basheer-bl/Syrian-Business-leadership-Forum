@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import worker from '../worker/index.js'
+import { publishedTitles } from '../worker/catalogue.js'
 
 const url = 'https://blf.example/api/assistant'
 
@@ -126,6 +127,24 @@ test('AI routing returns only curated answers and never model-written text', asy
   assert.equal(reply.topic, 'membership')
   assert.match(reply.text, /شبكة الأعمال/)
   assert.equal(reply.link.path, '/network')
+})
+
+test('public catalogue lookup limits fields and handles empty and unavailable data', async () => {
+  const env = { PUBLIC_CATALOGUE_URL: 'https://catalogue.example', PUBLIC_CATALOGUE_KEY: 'public-key' }
+  let calledUrl
+  const lookup = async (url) => {
+    calledUrl = url
+    return Response.json([{ title_ar: 'فعالية تجريبية' }])
+  }
+  const answer = await publishedTitles(env, 'events', true, lookup)
+  assert.match(answer, /فعالية تجريبية/)
+  assert.equal(calledUrl.pathname, '/rest/v1/events')
+  assert.equal(calledUrl.searchParams.get('select'), 'title_ar')
+  assert.equal(calledUrl.searchParams.get('status'), 'eq.published')
+  assert.equal(calledUrl.searchParams.get('limit'), '3')
+  assert.match(await publishedTitles(env, 'news', false, async () => Response.json([])), /no published items/)
+  assert.equal(await publishedTitles(env, 'events', true, async () => { throw new Error('unavailable') }), null)
+  assert.equal(await publishedTitles(env, 'admin_users', true, lookup), null)
 })
 
 test('limits visitor data sent to AI and falls back when output is outside the catalogue', async () => {
