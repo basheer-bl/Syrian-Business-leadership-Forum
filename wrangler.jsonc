@@ -14,7 +14,7 @@
     "run_worker_first": ["/api", "/api/*"]
   },
   "ai": { "binding": "AI" },
-  "vars": { "ASSISTANT_AI_ENABLED": "false" },
+  "vars": { "ASSISTANT_AI_ENABLED": "true" },
   "ratelimits": [
     { "name": "ASSISTANT_LIMIT", "namespace_id": "827540", "simple": { "limit": 6, "period": 60 } }
   ],

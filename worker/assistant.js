@@ -80,17 +80,17 @@ function localTopic(question) {
 function handoff(ar, reason) {
   const messages = {
     contact: ar
-      ? 'يمكن لفريق المنتدى مساعدتك مباشرةً.'
-      : 'The BLF team can help you directly.',
+      ? 'يمكنك التواصل مباشرةً مع المساعدة التنفيذية لانا الطويل.'
+      : 'You can contact executive assistant Lana Altaweel directly.',
     unclear: ar
-      ? 'خلّينا نوصلك بفريق المنتدى حتى يوضّح لك التفاصيل.'
-      : 'The BLF team can walk you through the details.',
+      ? 'يمكنك التواصل مع المساعدة التنفيذية لانا الطويل لتوضيح التفاصيل.'
+      : 'Executive assistant Lana Altaweel can help clarify the details.',
     unknown: ar
-      ? 'ما عندي معلومات مؤكدة عن هذا السؤال. تواصل مع فريق المنتدى للحصول على التفاصيل.'
-      : 'I don’t have confirmed information on that question. Contact the BLF team for details.',
+      ? 'ما عندي معلومات مؤكدة عن هذا السؤال. تواصل مع المساعدة التنفيذية لانا الطويل للحصول على التفاصيل.'
+      : 'I don’t have confirmed information on that question. Contact executive assistant Lana Altaweel for details.',
     busy: ar
-      ? 'المساعد غير متاح مؤقتاً. يمكنك التواصل مباشرةً مع فريق المنتدى.'
-      : 'The assistant is temporarily unavailable. You can contact the BLF team directly.',
+      ? 'المساعد غير متاح مؤقتاً. يمكنك التواصل مع المساعدة التنفيذية لانا الطويل.'
+      : 'The assistant is temporarily unavailable. You can contact executive assistant Lana Altaweel directly.',
   }
   return { kind: 'handoff', text: messages[reason], contact }
 }

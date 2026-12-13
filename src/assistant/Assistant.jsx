@@ -28,8 +28,8 @@ export default function Assistant({ lang, open, close }) {
     log = useRef(null)
   const ar = lang === 'ar'
   const fallbackMessage = ar
-    ? 'تعذّر الوصول إلى المساعد الآن. يمكنك التواصل مع فريق المنتدى.'
-    : 'The assistant is unavailable right now. You can contact the BLF team.'
+    ? 'تعذّر الوصول إلى المساعد الآن. يمكنك التواصل مع المساعدة التنفيذية لانا الطويل.'
+    : 'The assistant is unavailable right now. You can contact executive assistant Lana Altaweel.'
   const suggestions = ar
     ? [
         ['الفرص الصناعية', 'ما هي أمثلة الفرص المتاحة في قطاع الصناعة؟'],
@@ -149,7 +149,7 @@ export default function Assistant({ lang, open, close }) {
                       href={'tel:' + message.contact.phone}
                     >
                       <span>
-                        {ar ? 'اتصل بفريق المنتدى' : 'Call the BLF team'}
+                        {ar ? 'اتصل بلانا الطويل' : 'Call Lana Altaweel'}
                       </span>
                       <bdi dir="ltr">{message.contact.phone}</bdi>
                     </a>

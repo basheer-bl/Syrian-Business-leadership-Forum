@@ -25,7 +25,27 @@ test('returns curated bilingual answers and public contact information', async (
 
   const arabic = await send('رقم الهاتف', {}, { lang: 'ar' })
   const reply = await arabic.json()
-  assert.match(reply.text, /فريق المنتدى/)
+  assert.match(reply.text, /لانا الطويل/)
+  assert.equal(reply.contact.phone, '+963950004933')
+})
+
+test('provides safe bilingual guidance on fees, request follow-up and empty listings', async () => {
+  for (const [question, lang, topic] of [
+    ['رسوم العضوية', 'ar', 'fees'],
+    ['track my request', 'en', 'applicationStatus'],
+    ['لا توجد فرص', 'ar', 'availability'],
+    ['change language', 'en', 'languages'],
+  ]) {
+    const reply = await (await send(question, {}, { lang })).json()
+    assert.equal(reply.topic, topic)
+    assert.equal(reply.kind, 'answer')
+  }
+})
+
+test('hands off unclear questions to Lana with the confirmed phone number', async () => {
+  const reply = await (await send('ما فهمت', {}, { lang: 'ar' })).json()
+  assert.equal(reply.kind, 'handoff')
+  assert.match(reply.text, /لانا الطويل/)
   assert.equal(reply.contact.phone, '+963950004933')
 })
 
@@ -94,6 +114,18 @@ test('rate limiting protects model calls', async () => {
   assert.equal(response.status, 429)
   assert.equal(response.headers.get('retry-after'), '60')
   assert.equal(modelCalls, 0)
+})
+
+test('AI routing returns only curated answers and never model-written text', async () => {
+  const env = {
+    ASSISTANT_AI_ENABLED: 'true',
+    ASSISTANT_LIMIT: { limit: async () => ({ success: true }) },
+    AI: { run: async () => ({ response: 'membership' }) },
+  }
+  const reply = await (await send('كيف فيني انضم للشبكة؟', env, { lang: 'ar' })).json()
+  assert.equal(reply.topic, 'membership')
+  assert.match(reply.text, /شبكة الأعمال/)
+  assert.equal(reply.link.path, '/network')
 })
 
 test('limits visitor data sent to AI and falls back when output is outside the catalogue', async () => {
