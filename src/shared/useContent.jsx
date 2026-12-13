@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { BriefcaseBusiness } from 'lucide-react'
-import { supabase } from '../investor/investorAuth.js'
 
 const fallbackImages = {
   opportunities: '/media/v1/buildings-1100.webp',
@@ -116,19 +115,14 @@ export function useContent(table, featuredOnly = false) {
   const [state, setState] = useState({ items: [], loading: true, error: false })
   useEffect(() => {
     let active = true
-    if (!supabase) {
-      setState({ items: [], loading: false, error: true })
-      return
-    }
-    let query = supabase
-      .from(table)
-      .select('*')
-      .eq('status', 'published')
-    query = featuredOnly
-      ? query.not('home_slot', 'is', null).order('home_slot')
-      : query.order('created_at', { ascending: false })
-    query
-      .then(({ data, error }) => {
+    import('../investor/investorAuth.js')
+      .then(async ({ supabase }) => {
+        if (!supabase) throw new Error('Content service unavailable')
+        let query = supabase.from(table).select('*').eq('status', 'published')
+        query = featuredOnly
+          ? query.not('home_slot', 'is', null).order('home_slot')
+          : query.order('created_at', { ascending: false })
+        const { data, error } = await query
         if (active)
           setState({
             items: error ? [] : data.map((row) => adapt(table, row)),
