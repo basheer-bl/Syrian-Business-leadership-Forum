@@ -338,10 +338,7 @@ export default function Home({ lang }) {
           />
         )}
 
-        <div
-          className="sector-backdrop"
-          style={{ backgroundImage: `url(${sectorImages[sectorHover]})` }}
-        />
+        <div className="sector-backdrop" />
         <div className="sector-overlay" />
         <div className="container sector-layout">
           <div>
@@ -435,7 +432,14 @@ export default function Home({ lang }) {
         </div>
       </section>
       <section className="network-band">
-        <div className="network-photo" />
+        <div className="network-photo" aria-hidden="true">
+          <ResponsivePhoto
+            source="/media/v1/network-1100.webp"
+            sizes="100vw"
+            alt=""
+            loading="lazy"
+          />
+        </div>
         <div className="network-tint" />
         <div className="container network-content">
           <Reveal>
