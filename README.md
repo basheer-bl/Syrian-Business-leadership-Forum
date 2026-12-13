@@ -18,14 +18,16 @@ Open the local address Vite prints in the terminal. To create and preview a prod
 - Responsive English and Arabic pages with persistent language selection and RTL layout.
 - Branded loading screen, animated route transitions, and motion-reduced accessibility support.
 - Home, About, Programs, Opportunities, Opportunity detail, Business Network, News, Article, Events, Volunteer, Contact, Privacy and Terms pages.
-- Search and filters over sample public opportunities.
-- Interactive sample membership, volunteer, contact, account, and investor enquiry forms.
+- Search and filters over published opportunities managed in Supabase.
+- Membership, volunteer, contact, event registration, and investment forms backed by Supabase.
 - Bilingual assistant with curated replies, links to site pages and a tap-to-call handoff.
 - BLF uploaded logos, bilingual typography, and brand colors.
 
-## Demo content and production connections
+## Production and content
 
-Project listings, events, articles, and workspace figures are sample content. General enquiry, membership, event, and volunteer forms show local confirmation only. Investor sign-in can use Supabase Auth as described below. Replace sample content and connect the remaining services before publishing.
+Published listings, programs, events, articles, and board members are managed in Supabase. Empty sections show an appropriate empty state. Form submissions are saved in Supabase; email notifications are queued until the destination mailbox is set up. See [FORM-NOTIFICATIONS.md](FORM-NOTIFICATIONS.md).
+
+Cloudflare Workers Builds deploys the `main` branch to the `blf-forum` Worker. The production build requires the public Supabase URL and publishable key as build environment variables. The Worker serves `blf-sy.org` and `www.blf-sy.org` through its configured routes; the notification Worker is deployed separately.
 
 English text uses Georgia when installed and the device's serif fallback otherwise. Arabic uses the included official Cairo variable font. Language labels and the bilingual footer use the font matching the language of their text.
 
@@ -65,3 +67,4 @@ npm run deploy
 ```
 
 `deploy:check` packages the Worker and Vite assets without publishing. `deploy` publishes the configured `blf-forum` Worker. By default, the assistant uses its catalogue without AI inference. To activate Workers AI after the site goes live, set `ASSISTANT_AI_ENABLED` to `"true"` in `wrangler.jsonc` and redeploy. `dev:cloudflare` with that setting uses the account's live Workers AI allocation. Use a Workers Free account to keep AI usage within the free tier. See [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/) and [Wrangler authentication](https://developers.cloudflare.com/workers/wrangler/commands/general/).
+
